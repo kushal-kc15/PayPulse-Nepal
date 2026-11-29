@@ -77,13 +77,19 @@ def show(transactions, amounts, access):
                 try:
                     import boto3
 
+                    def get_secret(key, default=None):
+                        try:
+                            return st.secrets[key]
+                        except (KeyError, FileNotFoundError):
+                            return os.getenv(key, default)
+
                     @st.cache_resource
                     def get_bedrock_client():
                         return boto3.client(
                             "bedrock-runtime",
-                            region_name=os.getenv("AWS_DEFAULT_REGION", "us-east-1"),
-                            aws_access_key_id=os.getenv("AWS_ACCESS_KEY_ID"),
-                            aws_secret_access_key=os.getenv("AWS_SECRET_ACCESS_KEY"),
+                            region_name=get_secret("AWS_DEFAULT_REGION", "us-east-1"),
+                            aws_access_key_id=get_secret("AWS_ACCESS_KEY_ID"),
+                            aws_secret_access_key=get_secret("AWS_SECRET_ACCESS_KEY"),
                         )
 
                     bedrock = get_bedrock_client()
