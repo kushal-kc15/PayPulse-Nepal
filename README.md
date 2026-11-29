@@ -6,6 +6,16 @@ A dashboard for analyzing Nepal's digital payment trends using data from Nepal R
 
 Built with Streamlit, Pandas, and Plotly. Includes an AI assistant.
 
+## Problem
+
+Nepal's digital payment space has grown rapidly — mobile banking, QR payments, wallets, and other methods have expanded across the country in just a few years. Nepal Rastra Bank (NRB) publishes monthly payment data, but it comes as a raw Excel file with merged cells, Bikram Sambat date headers, and no visual summaries. It's hard to quickly understand what's growing, what's declining, or how methods compare.
+
+PayPulse solves this by turning that raw data into a clean, interactive dashboard where anyone can:
+- See the current state of digital payments at a glance
+- Track how any payment method has grown over 7 fiscal years
+- Compare methods side by side
+- Ask questions in plain language and get data-backed answers from an AI assistant
+
 ## Features
 
 - **Overview** — Monthly metrics, top payment methods, transaction trends, and adoption stats
