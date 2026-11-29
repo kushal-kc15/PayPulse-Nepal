@@ -17,12 +17,13 @@ def show(transactions, amounts, access, RETAIL, fmt, pct_change, get_month_data)
     prev_txns = prev_t[prev_t["category"].isin(RETAIL)]["value"].sum()
     prev_amt = prev_a[prev_a["category"].isin(RETAIL)]["value"].sum()
 
-    st.caption(f"Latest: {latest_t['month_label'].iloc[0]}")
-    c1, c2, c3, c4 = st.columns(4)
+    fy = latest_t["fiscal_year"].iloc[0]
+    st.caption(f"Latest: {fy} — {latest_t['month_label'].iloc[0]}")
+    c1, c2, c3 = st.columns(3)
     c1.metric("Monthly Transactions", fmt(total_txns), delta=pct_change(total_txns, prev_txns))
     c2.metric("Monthly Volume (NPR)", fmt(total_amt * 1e6, "Rs "), delta=pct_change(total_amt, prev_amt))
-    c3.metric("Top Method", retail_t.loc[retail_t["value"].idxmax(), "category"])
-    c4.metric("Active Methods", retail_t[retail_t["value"] > 0]["category"].nunique())
+    top_method = retail_t.loc[retail_t["value"].idxmax(), "category"]
+    c3.metric("Top Method (by count)", top_method)
 
     st.markdown("---")
 
