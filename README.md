@@ -1,8 +1,10 @@
 # PayPulse Nepal
 
+**Live Demo:** [paypulse-nepal.streamlit.app](https://paypulse-nepal.streamlit.app/)
+
 A dashboard for analyzing Nepal's digital payment trends using data from Nepal Rastra Bank (NRB).
 
-Built with Streamlit, Pandas, and Plotly. Includes an AI assistant powered by AWS Bedrock (Claude).
+Built with Streamlit, Pandas, and Plotly. Includes an AI assistant.
 
 ## Features
 
